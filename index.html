@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#182444">
+<meta name="description" content="도장 관장님을 위한 공지·학부모 안내·홍보문 생성기. 소식 종류와 어조만 고르면 밴드·문자·플레이스용 문안 세 가지가 한 번에 나옵니다.">
+<title>도장 홍보 1분 생성기</title>
+<style>
+/* ===== tokens ===== */
+:root{
+  color-scheme: light;
+  --paper:#f5efe2;
+  --card:#fffdf9;
+  --ink:#15181d;
+  --ink2:#4b5160;
+  --ink3:#7c8290;
+  --line:#ded3bf;
+  --line2:#efe7d8;
+  --red:#b23a2b;
+  --red2:#a83424;
+  --blue:#1d3a6d;
+  --gold:#a9822a;
+  --green:#2f6b4f;
+  --on-green:#ffffff;
+  --sel-bg:#1b2b4d;
+  --sel-fg:#ffffff;
+  --shadow:0 1px 0 rgba(0,0,0,.03), 0 8px 20px -14px rgba(48,36,18,.55);
+  --font-read:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  --font-title:"Black Han Sans","Jua","Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --paper:#12141a;
+    --card:#1b1e26;
+    --ink:#f2ede3;
+    --ink2:#bdb7ab;
+    --ink3:#8b867d;
+    --line:#2f333d;
+    --line2:#262a33;
+    --red:#e2705f;
+    --red2:#c85a4a;
+    --blue:#8aa9df;
+    --gold:#d8ac4c;
+    --green:#4f9c74;
+    --on-green:#08160f;
+    --sel-bg:#efe9db;
+    --sel-fg:#15181d;
+    --shadow:0 1px 0 rgba(0,0,0,.35), 0 10px 24px -16px rgba(0,0,0,.9);
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--font-read);font-size:15px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(circle at 1px 1px, rgba(90,72,44,.10) 1px, transparent 0);
+  background-size:22px 22px;
+}
+@media (prefers-color-scheme: dark){
+  body::before{background-image:radial-gradient(circle at 1px 1px, rgba(255,255,255,.05) 1px, transparent 0);opacity:.5}
+}
+h1,h2,h3,p{margin:0}
+button{font-family:inherit}
+button,input,textarea{font-size:inherit;color:inherit}
+svg{display:block}
+
+/* ===== header ===== */
+.top{
+  position:relative;overflow:hidden;color:#f7f3ea;
+  padding-top:calc(env(safe-area-inset-top) + 16px);
+  background:radial-gradient(130% 150% at 8% -10%, #2a3c63 0%, #1a2748 52%, #121b31 100%);
+}
+.top::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:6px;
+  background:repeating-linear-gradient(90deg,#b8352a 0 25%,#2b4c85 25% 50%);
+}
+.top-inner{
+  position:relative;z-index:1;max-width:1120px;margin:0 auto;
+  padding:0 16px 26px;display:flex;flex-direction:column;gap:12px;
+}
+@media (min-width:620px){
+  .top-inner{flex-direction:row;align-items:center;justify-content:space-between;gap:18px}
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.dial{width:46px;height:46px;flex:0 0 auto}
+.dial-track{fill:none;stroke:rgba(255,255,255,.18);stroke-width:3}
+.dial-arc{fill:none;stroke:#ffd469;stroke-width:3;stroke-linecap:round;stroke-dasharray:125.7;stroke-dashoffset:125.7}
+.dial-arc.run{animation:sweep 1.15s cubic-bezier(.4,.05,.2,1) forwards}
+@keyframes sweep{from{stroke-dashoffset:125.7}to{stroke-dashoffset:0}}
+.dial-hand{stroke:#ffd469;stroke-width:2.2;stroke-linecap:round}
+.dial-dot{fill:#ffd469}
+.brand-txt{min-width:0}
+h1{font-family:var(--font-title);font-weight:400;font-size:21px;line-height:1.15;letter-spacing:-.3px}
+@media (min-width:620px){h1{font-size:26px}}
+h1 .one{color:#ffd469}
+.sub{margin-top:4px;font-size:12.5px;color:#c6cddc;letter-spacing:-.1px}
+.quota{
+  flex:0 0 auto;align-self:flex-start;border-radius:999px;padding:6px 12px;
+  font-size:12px;font-weight:700;letter-spacing:-.1px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#fff;
+}
+.quota.ok{background:rgba(255,212,105,.16);border-color:rgba(255,212,105,.38);color:#ffd469}
+.quota.warn{background:rgba(226,112,95,.2);border-color:rgba(226,112,95,.45);color:#ffb4a8}
+
+/* ===== layout ===== */
+.grid{
+  position:relative;z-index:1;max-width:1120px;margin:0 auto;
+  padding:16px 16px calc(34px + env(safe-area-inset-bottom));
+  display:grid;grid-template-columns:minmax(0,1fr);gap:16px;
+}
+.col-form{display:grid;gap:14px;min-width:0;align-content:start}
+.col-out{min-width:0}
+@media (min-width:900px){
+  .grid{grid-template-columns:minmax(0,404px) minmax(0,1fr);gap:22px;padding-top:22px;align-items:start}
+}
+html[data-wide] .grid{grid-template-columns:minmax(0,404px) minmax(0,1fr);gap:22px;align-items:start}
+
+/* ===== cards ===== */
+.card{
+  position:relative;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:16px;box-shadow:var(--shadow);min-width:0;
+}
+.form-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}
+.form-top h2{font-family:var(--font-title);font-weight:400;font-size:17px;letter-spacing:-.2px}
+.form-top p{margin-top:3px;font-size:12px;color:var(--ink3)}
+.ghost{
+  flex:0 0 auto;border:1px solid var(--line);background:transparent;color:var(--ink2);
+  border-radius:9px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;
+}
+.ghost:hover{border-color:var(--ink3)}
+
+.step{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+.step .n{
+  flex:0 0 auto;width:20px;height:20px;border-radius:6px;background:var(--sel-bg);color:var(--sel-fg);
+  font-size:11px;font-weight:800;display:grid;place-items:center;
+}
+.step h2{font-size:13.5px;font-weight:800;letter-spacing:-.2px}
+.step .aside{margin-left:auto;font-size:11.5px;color:var(--ink3);font-weight:600}
+.divider{height:1px;background:var(--line2);margin:16px 0}
+
+/* category */
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cat{
+  display:flex;align-items:center;gap:7px;min-height:48px;padding:9px 10px;text-align:left;
+  border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink);
+  font-size:12.5px;font-weight:700;line-height:1.3;letter-spacing:-.3px;cursor:pointer;
+  word-break:keep-all;overflow-wrap:break-word;
+  transition:border-color .12s, background .12s, transform .08s;
+}
+.cat .ic{font-size:16px;flex:0 0 auto}
+.cat:hover{border-color:var(--ink3)}
+.cat:active{transform:scale(.985)}
+.cat[aria-pressed="true"]{background:var(--sel-bg);border-color:var(--sel-bg);color:var(--sel-fg)}
+.cat-hint{margin:9px 0 0;font-size:12px;color:var(--ink3);line-height:1.45}
+.cat-notice{
+  margin:9px 0 0;padding:8px 10px;border-radius:9px;font-size:12px;line-height:1.5;
+  background:rgba(169,130,42,.1);border:1px solid rgba(169,130,42,.28);color:var(--ink2);
+}
+.cat-notice[hidden]{display:none}
+
+/* fields */
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.field:last-child{margin-bottom:0}
+.lbl{font-size:12.5px;font-weight:800;color:var(--ink2);letter-spacing:-.2px}
+.lbl .opt{font-weight:600;color:var(--ink3);margin-left:4px;font-size:11.5px}
+input[type="text"],input[type="date"],textarea{
+  width:100%;min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:10px;
+  background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;line-height:1.5;
+}
+input[type="date"]{min-height:44px}
+textarea{min-height:98px;resize:vertical}
+input::placeholder,textarea::placeholder{color:var(--ink3);opacity:.85}
+input:focus-visible,textarea:focus-visible,button:focus-visible,.cat:focus-visible{
+  outline:2px solid var(--red);outline-offset:2px;
+}
+input.hl{border-color:var(--red);box-shadow:0 0 0 3px rgba(178,58,43,.13)}
+.row{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+@media (min-width:560px){.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px}}
+
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{
+  border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:999px;
+  padding:7px 10px;font-size:12px;font-weight:700;cursor:pointer;letter-spacing:-.2px;
+  white-space:nowrap;
+}
+.seg button:hover{border-color:var(--ink3)}
+.seg button[aria-pressed="true"]{background:var(--sel-bg);border-color:var(--sel-bg);color:var(--sel-fg)}
+
+/* CTA */
+.cta-wrap{
+  margin:18px -16px -16px; padding:0 16px 16px;
+}
+.gen{
+  width:100%;border:0;border-radius:13px;padding:15px 14px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  background:linear-gradient(180deg,#c1452f,#a83424);color:#fff;
+  font-family:var(--font-title);font-weight:400;font-size:16px;letter-spacing:.2px;
+  box-shadow:0 10px 22px -12px rgba(168,52,36,.85), inset 0 1px 0 rgba(255,255,255,.22);
+  transition:transform .08s, filter .12s;
+}
+.gen:hover{filter:brightness(1.05)}
+.gen:active{transform:translateY(1px)}
+.gen .k{font-size:17px;line-height:1}
+.gen.is-locked{background:linear-gradient(180deg,#6d7488,#575e6e);box-shadow:0 10px 22px -14px rgba(20,24,32,.7)}
+.cta-note{margin-top:8px;text-align:center;font-size:11.5px;color:var(--ink3)}
+
+/* ===== results ===== */
+.results-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:2px 2px 12px}
+.results-head h2{font-family:var(--font-title);font-weight:400;font-size:18px;letter-spacing:-.2px}
+.results-head p{margin-top:3px;font-size:12.5px;color:var(--ink3);word-break:keep-all;line-height:1.5}
+.seal{
+  flex:0 0 auto;width:54px;height:54px;border-radius:50%;border:2px solid var(--red);
+  outline:1px solid var(--red);outline-offset:2px;color:var(--red);
+  display:grid;place-content:center;text-align:center;gap:0;
+  font-family:var(--font-title);font-size:11px;line-height:1.15;letter-spacing:.5px;
+  opacity:0;transform:rotate(-8deg);pointer-events:none;
+}
+.seal span{display:block}
+.seal.show{animation:stamp .5s cubic-bezier(.2,1.35,.4,1) both}
+@keyframes stamp{
+  0%{opacity:0;transform:scale(1.7) rotate(-16deg)}
+  60%{opacity:1;transform:scale(.94) rotate(-7deg)}
+  100%{opacity:.92;transform:scale(1) rotate(-8deg)}
+}
+.empty{
+  border:1.5px dashed var(--line);border-radius:16px;padding:26px 18px;text-align:center;color:var(--ink3);
+  background:rgba(255,255,255,.25);
+}
+@media (prefers-color-scheme: dark){.empty{background:rgba(255,255,255,.02)}}
+.empty[hidden]{display:none}
+.empty svg{width:112px;height:auto;margin:0 auto 10px;color:var(--line)}
+.empty strong{display:block;color:var(--ink2);font-size:13.5px;margin-bottom:4px}
+.empty p{font-size:12.5px;line-height:1.55;max-width:32ch;margin:0 auto;word-break:keep-all}
+
+#outList{display:grid;gap:14px}
+.out-card{
+  position:relative;min-width:0;background:var(--card);border:1px solid var(--line);
+  border-radius:14px;padding:16px 14px 12px;box-shadow:var(--shadow);
+  animation:rise .28s ease-out both;
+}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tape{position:absolute;top:-7px;left:18px;width:54px;height:14px;border-radius:2px;transform:rotate(-2.5deg);opacity:.92}
+.out-card[data-ch="band"] .tape{background:linear-gradient(#c0392b,#a83125)}
+.out-card[data-ch="sms"] .tape{background:linear-gradient(#2c4f8f,#22407a)}
+.out-card[data-ch="place"] .tape{background:linear-gradient(#c99a2e,#ab811f)}
+.out-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.out-title{font-size:13px;font-weight:800;letter-spacing:-.2px}
+.out-meta{font-size:11.5px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.out-text{
+  margin:10px 0 0;font-family:var(--font-read);font-size:13.5px;line-height:1.62;
+  white-space:pre-wrap;overflow-wrap:anywhere;word-break:keep-all;color:var(--ink);
+}
+.out-foot{
+  display:flex;align-items:center;justify-content:flex-end;gap:8px;
+  border-top:1px dashed var(--line);margin-top:12px;padding-top:10px;
+}
+.copy-note{font-size:11.5px;color:var(--ink3)}
+.copy{
+  border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:9px;
+  padding:7px 14px;font-size:12.5px;font-weight:800;cursor:pointer;letter-spacing:-.2px;
+  transition:background .14s,color .14s,border-color .14s;
+}
+.copy:hover{border-color:var(--ink3)}
+.copy.done{background:var(--green);border-color:var(--green);color:var(--on-green)}
+
+/* ===== license ===== */
+.license{transition:box-shadow .18s, border-color .18s}
+.license.locked{border-color:var(--gold);box-shadow:0 0 0 3px rgba(169,130,42,.16),var(--shadow)}
+.lic-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lic-head h2{font-size:13.5px;font-weight:800;letter-spacing:-.2px}
+.lic-state{font-size:11.5px;font-weight:700;color:var(--ink3);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.lic-state.on{color:var(--green);border-color:var(--green)}
+.lock{
+  border:1px dashed var(--gold);background:rgba(169,130,42,.09);border-radius:12px;
+  padding:11px 12px;margin-bottom:12px;
+}
+.lock[hidden]{display:none}
+.lock strong{display:block;font-size:13px;letter-spacing:-.2px}
+.lock p{margin-top:4px;font-size:12px;color:var(--ink2);line-height:1.5;word-break:keep-all}
+.code-row{display:flex;gap:8px;margin-top:10px}
+.code-row input{flex:1 1 auto;min-width:0;text-transform:uppercase}
+.code-row input::placeholder{text-transform:none}
+.mini{
+  flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:10px;padding:0 14px;font-size:12.5px;font-weight:800;cursor:pointer;min-height:44px;
+}
+.mini.solid{background:var(--sel-bg);border-color:var(--sel-bg);color:var(--sel-fg)}
+.mini.danger{background:var(--red);border-color:var(--red);color:#fff}
+.msg{margin-top:8px;font-size:12px;line-height:1.5;min-height:0}
+.msg[hidden]{display:none}
+.msg.err{color:var(--red)}
+.msg.ok{color:var(--green)}
+.hint{margin-top:8px;font-size:11.5px;color:var(--ink3);line-height:1.5;word-break:keep-all}
+.shake{animation:shake .32s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+.toast{
+  position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));z-index:50;
+  max-width:calc(100vw - 32px);padding:10px 16px;border-radius:999px;
+  background:#1c2230;color:#f5f1e7;font-size:12.5px;line-height:1.4;text-align:center;
+  opacity:0;transform:translate(-50%,12px);pointer-events:none;transition:opacity .2s,transform .2s;
+  box-shadow:0 12px 30px -14px rgba(0,0,0,.6);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+}
+.foot{max-width:760px;margin:26px auto 0;padding:16px 18px 30px;border-top:1px solid var(--line2)}
+.foot p{margin:0 0 4px;font-size:11px;line-height:1.6;color:var(--ink3)}
+.foot b{color:var(--ink2)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <svg class="dial" id="dial" viewBox="0 0 48 48" aria-hidden="true">
+        <circle class="dial-track" cx="24" cy="24" r="20"></circle>
+        <circle class="dial-arc" id="dialArc" cx="24" cy="24" r="20" transform="rotate(-90 24 24)"></circle>
+        <line class="dial-hand" x1="24" y1="24" x2="24" y2="13.5"></line>
+        <circle class="dial-dot" cx="24" cy="24" r="1.9"></circle>
+      </svg>
+      <div class="brand-txt">
+        <h1>도장 홍보 <span class="one">1분</span> 생성기</h1>
+        <p class="sub">공지 · 학부모 안내 · 홍보문을 세 가지 채널로 한 번에</p>
+      </div>
+    </div>
+    <div class="quota" id="quota" role="status">무료 3회</div>
+  </div>
+</header>
+
+<main class="grid">
+  <div class="col-form">
+
+    <section class="card" aria-labelledby="formTitle">
+      <div class="form-top">
+        <div>
+          <h2 id="formTitle">문안 만들기</h2>
+          <p>6가지 소식 · 3가지 어조 · 3가지 채널</p>
+        </div>
+        <button type="button" class="ghost" id="fillDemo">예시 채우기</button>
+      </div>
+
+      <div class="step"><span class="n">1</span><h2>어떤 소식인가요?</h2></div>
+      <div class="cats" id="cats" role="group" aria-label="소식 종류"></div>
+      <p class="cat-hint" id="catHint"></p>
+      <p class="cat-notice" id="catNotice" hidden></p>
+
+      <div class="divider"></div>
+
+      <div class="step"><span class="n">2</span><h2>기본 정보</h2></div>
+      <div class="row">
+        <div class="field">
+          <label class="lbl" for="inName">도장명</label>
+          <input type="text" id="inName" placeholder="예: 한빛태권도장" autocomplete="organization" maxlength="40">
+        </div>
+        <div class="field">
+          <label class="lbl" for="inRegion">지역명 <span class="opt">선택</span></label>
+          <input type="text" id="inRegion" placeholder="예: ○○시 ○○동" autocomplete="address-level2" maxlength="30">
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="lbl" id="targetLbl">대상</span>
+        <div class="seg" id="targets" role="group" aria-labelledby="targetLbl"></div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label class="lbl" for="inDate">날짜 <span class="opt">선택</span></label>
+          <input type="date" id="inDate">
+        </div>
+        <div class="field">
+          <label class="lbl" for="inTime">시간 <span class="opt">선택</span></label>
+          <input type="text" id="inTime" placeholder="예: 오후 3시" maxlength="30">
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="step"><span class="n">3</span><h2>알릴 내용</h2><span class="aside">한 줄에 하나씩</span></div>
+      <div class="field">
+        <label class="lbl sr-only" for="inBrief">핵심 혜택·안내사항</label>
+        <textarea id="inBrief" maxlength="400" placeholder="예: 준비물은 도복과 띠, 심사 시작 10분 전까지 도착&#10;결과는 다음 주 수업 시간에 안내"></textarea>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="step"><span class="n">4</span><h2>어조</h2></div>
+      <div class="field">
+        <div class="seg" id="tones" role="group" aria-label="어조"></div>
+      </div>
+
+      <div class="cta-wrap">
+        <button type="button" class="gen" id="generate">
+          <span class="k" aria-hidden="true">🥋</span>
+          <span id="genLabel">1분 만에 3가지 버전 만들기</span>
+        </button>
+        <p class="cta-note" id="ctaNote">밴드 · 문자 · 당근/플레이스 문안이 한 번에 나옵니다</p>
+      </div>
+    </section>
+
+    <section class="card license" id="licensePanel" aria-labelledby="licTitle">
+      <div class="lic-head">
+        <h2 id="licTitle">이용권 코드</h2>
+        <span class="lic-state" id="licState">무료 체험</span>
+      </div>
+      <div class="lock" id="lockBanner" role="status" hidden>
+        <strong>무료 체험 3회를 모두 사용했어요</strong>
+        <p>이용권 코드는 <b>구매 페이지</b>에서 결제하시면 주문 후 메시지로 보내 드립니다.<br><a href="https://kmong.com/gig/907332" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;color:#8a5a12;font-weight:700;text-decoration:underline">구매 페이지 열기 →</a></p>
+      </div>
+      <div class="code-row">
+        <input type="text" id="codeInput" placeholder="구매할 때 받은 코드 입력" autocomplete="off" spellcheck="false" aria-label="이용권 코드" maxlength="32">
+        <button type="button" class="mini solid" id="applyCode">적용</button>
+      </div>
+      <p class="msg" id="codeMsg" role="alert" hidden></p>
+      <p class="hint" id="licHint">무료로 3회까지 만들 수 있습니다. 코드는 대소문자 구분 없이 입력됩니다.</p>
+    </section>
+
+
+  </div>
+
+  <div class="col-out">
+    <div class="results-head">
+      <div>
+        <h2>생성 결과</h2>
+        <p id="resultMeta">복사해서 그대로 붙여 넣으세요</p>
+      </div>
+      <div class="seal" id="seal" aria-hidden="true"><span>1분</span><span>완성</span></div>
+    </div>
+
+    <div class="empty" id="emptyState">
+      <svg viewBox="0 0 140 90" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+        <path d="M12 33h116"></path>
+        <path d="M12 53h116"></path>
+        <rect x="57" y="26" width="26" height="34" rx="6" fill="currentColor" stroke="none" opacity=".85"></rect>
+        <path d="M57 60c-6 9-11 13-19 17"></path>
+        <path d="M83 60c6 9 11 13 19 17"></path>
+      </svg>
+      <strong>아직 만든 문안이 없습니다</strong>
+      <p>소식 종류를 고르고 <b>1분 만에 3가지 버전 만들기</b>를 누르면 여기에 한 번에 나옵니다.</p>
+    </div>
+
+    <div id="outList" aria-live="polite"></div>
+
+    <noscript>
+      <p style="margin-top:14px;font-size:13px;color:#b23a2b">이 도구는 자바스크립트가 필요합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</p>
+    </noscript>
+  </div>
+</main>
+
+<footer class="foot">
+  <p><b>도장 홍보 1분 생성기</b> · 2026년판 · 구매자 본인 도장 사용 한정</p>
+  <p>이 파일의 재판매·재배포·수정 후 판매는 금지됩니다. 문의는 구매하신 채널의 메시지로 주세요.</p>
+  <p style="margin-top:10px"><a href="https://kmong.com/gig/907332" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline">이용권 구매·자세히 보기 →</a></p>
+  <p style="margin-top:6px;opacity:.75">무료 체험판입니다. 3회를 모두 쓰면 이용권 코드를 넣어야 이어서 만들 수 있습니다.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- helpers ---------- */
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  var K = {
+    used: "dojang_free_used",
+    code: "dojang_license_code",
+    exp: "dojang_license_exp",
+    name: "dojang_last_name",
+    region: "dojang_last_region",
+    target: "dojang_last_target",
+    tone: "dojang_last_tone",
+    cat: "dojang_last_cat"
+  };
+  var FREE = 3;
+  var FREE = 3;
+  /* 이용권 코드는 판매용 빌드에서 인코딩해 두었습니다(단순 열람 방지용). */
+  var CODES = (function () {
+    var enc = [];
+    var plans = [{ plan: "30일 이용권", days: 30 }];
+    var out = {};
+    for (var i = 0; i < enc.length; i++) {
+      var k = "";
+      try { k = window.atob(enc[i]); } catch (e) { continue; }
+      out[k] = plans[i];
+    }
+    return out;
+  })();
+
+  function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { window.localStorage.removeItem(k); } catch (e) {} }
+  function now() { return Date.now(); }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+  /* ---------- copy data ---------- */
+  var TONES = [
+    { id: "friendly", label: "친근한" },
+    { id: "polite", label: "정중한" },
+    { id: "energetic", label: "활기찬" }
+  ];
+  var TARGETS = ["유치부", "초등부", "중고등부", "성인", "전체"];
+
+  var CATS = {
+    exam: {
+      name: "승급·승품 심사", short: "승급·승품 심사", icon: "🥋", tag: "#승급심사", dateLabel: "심사 일정", tags: ["#품새", "#승품심사"],
+      hint: "심사 날짜와 집합 시간, 준비물을 적어 주세요.",
+      ph: "예: 준비물은 도복과 띠\n심사 시작 10분 전까지 도착\n결과는 다음 주 수업 시간에 안내",
+      tones: {
+        friendly: function (c) { return {
+          head: "승급심사 안내",
+          lead: c.whoGroup + ", 그동안 갈고닦은 품새와 발차기를 확인할 시간이에요! 😊",
+          whenFallback: "📅 일정은 도장에서 다시 안내드릴게요.",
+          points: ["준비물은 깨끗한 도복과 띠, 개인 물이에요.", "심사 시작 10분 전까지 도착해 주세요.", "결과는 다음 주 수업 시간에 알려드려요."],
+          cta: "가정에서도 한 번만 챙겨 주세요. 궁금한 점은 편하게 연락 주세요! 💪",
+          sms: { head: "승급심사 안내", core: "도복·띠 챙겨 10분 전 도착!", tail: "문의는 도장으로!" },
+          promo: { head: "승급심사 안내", lead: c.whoGroup + "이 준비한 품새와 발차기를 확인하는 날이에요.", cta: "궁금한 점은 편하게 문의해 주세요 😊" }
+        }; },
+        polite: function (c) { return {
+          head: "승급·승품 심사 안내",
+          lead: c.whoGroup + " 승급·승품 심사를 아래와 같이 안내드립니다.",
+          whenFallback: "📅 일정은 도장에서 별도로 안내드립니다.",
+          points: ["준비물은 도복, 띠, 수련 노트입니다.", "심사 시작 10분 전까지 도착해 주시기 바랍니다.", "심사 결과는 다음 주 수업 시간에 안내드립니다."],
+          cta: "일정을 확인하시어 참석에 차질이 없으시길 바랍니다. 문의 사항은 도장으로 연락 주십시오.",
+          sms: { head: "승급·승품 심사 안내", core: "준비물은 도복·띠·수련 노트입니다.", tail: "문의는 도장으로 부탁드립니다." },
+          promo: { head: "승급·승품 심사 안내", lead: c.whoGroup + "의 승급·승품 심사를 진행합니다.", cta: "일정과 준비물은 도장으로 문의해 주세요." }
+        }; },
+        energetic: function (c) { return {
+          head: "승급심사 D-DAY!",
+          lead: c.whoGroup + "~ 그동안 흘린 땀을 보여줄 시간입니다! 🔥",
+          whenFallback: "📅 일정은 도장에서 확인해 주세요!",
+          points: ["도복·띠·물 챙기기!", "10분 전 도착!", "결과는 다음 주 공개! 🎉"],
+          cta: "모두 최선을 다해 봐요! 멋진 모습 기대할게요! 💥",
+          sms: { head: "승급심사 D-DAY!", core: "도복·띠 챙기고 10분 전 도착!", tail: "결과는 다음 주 공개!" },
+          promo: { head: "승급심사 D-DAY!", lead: c.whoGroup + "의 실력을 확인하는 날! 준비는 단단히!", cta: "문의는 도장으로! 🔥" }
+        }; }
+      }
+    },
+
+    vac: {
+      name: "방학특강·신규 모집", short: "방학특강·모집", icon: "☀️", tag: "#방학특강", dateLabel: "특강 기간", tags: ["#태권도학원", "#신규모집"],
+      hint: "특강 기간과 혜택, 체험 조건을 적어 주세요.",
+      ph: "예: 방학 기간 주 3회 특강\n형제·친구 동반 할인\n체험 수업 1회 무료",
+      tones: {
+        friendly: function (c) { return {
+          head: "방학 특강·신규 모집",
+          lead: c.whoGroup + ", 방학은 실력이 쑥 자라는 시간! " + c.dojang + "에서 함께할 친구를 모집합니다.",
+          whenFallback: "📅 특강 기간은 도장에서 다시 안내드릴게요.",
+          points: ["방학 동안 집중 수련으로 기본기를 탄탄하게 잡아요.", "형제나 친구와 함께 등록하면 수강료를 할인해 드려요.", "체험 수업은 1회 무료로 참여할 수 있어요."],
+          cta: "시간표와 수강료가 궁금하시면 편하게 문의 주세요. 부담 없이 놀러 오셔도 좋아요! 😊",
+          sms: { head: "방학 특강 모집", core: "형제·친구 동반 할인, 체험 1회 무료!", tail: "문의는 도장으로!" },
+          promo: { head: "방학 특강·신규 회원 모집", lead: "방학 동안 집중 수련으로 기본기를 잡고, 형제·친구와 함께하면 할인도 받아요.", cta: "체험 수업은 무료! 편하게 문의해 주세요 😊" }
+        }; },
+        polite: function (c) { return {
+          head: "방학 특강·신규 회원 모집",
+          lead: c.dojang + "에서 방학 기간 특강과 신규 회원을 모집합니다.",
+          whenFallback: "📅 특강 기간은 도장에서 별도로 안내드립니다.",
+          points: ["방학 기간 집중 지도로 기본기를 확실히 다집니다.", "형제·친구 동반 등록 시 수강료를 할인해 드립니다.", "체험 수업은 1회 무료로 참여하실 수 있습니다."],
+          cta: "자세한 시간표와 수강료는 도장으로 문의해 주시기 바랍니다.",
+          sms: { head: "방학 특강 모집", core: "형제·친구 동반 할인, 체험 1회 무료입니다.", tail: "문의는 도장으로." },
+          promo: { head: "방학 특강·신규 회원 모집", lead: "방학 기간 집중 수련과 신규 회원 모집을 함께 진행합니다.", cta: "시간표와 수강료 문의를 환영합니다." }
+        }; },
+        energetic: function (c) { return {
+          head: "방학 특강 START!",
+          lead: c.whoGroup + "~ 방학 동안 몸이 달라집니다! 🚀 " + c.dojang + " 방학 특강에서 만나요!",
+          whenFallback: "📅 특강 기간은 도장에서 확인해 주세요!",
+          points: ["집중 수련으로 실력 쑥쑥!", "친구랑 같이 오면 할인!", "체험 수업 1회 무료!"],
+          cta: "지금 문의하고 방학을 알차게 보내요! 🔥",
+          sms: { head: "방학 특강 모집!", core: "친구랑 오면 할인, 체험 1회 무료!", tail: "지금 문의!" },
+          promo: { head: "방학 특강·신규 모집", lead: "방학 동안 실력이 쑥쑥! 친구와 함께하면 할인까지!", cta: "지금 바로 문의하세요! 🔥" }
+        }; }
+      }
+    },
+
+    adult: {
+      name: "성인반·직장인반", short: "성인·직장인반", icon: "🌙", tag: "#성인태권도", dateLabel: "수업 일정", tags: ["#직장인운동", "#성인취미"],
+      hint: "수업 요일·시간과 시작 조건을 적어 주세요.",
+      ph: "예: 화·목 저녁 8시 수업\n첫 달 체험 수강 가능\n운동복과 실내화만 준비",
+      tones: {
+        friendly: function (c) { return {
+          head: "성인반·직장인반 모집",
+          lead: "운동은 해야겠는데 헬스장은 지겹다면, " + c.dojang + " 성인반에서 함께해요! 🙌",
+          whenFallback: "📅 수업 시간은 도장에서 다시 안내드릴게요.",
+          points: ["퇴근 후 저녁 시간대 수업이라 직장인도 부담 없어요.", "기본 동작부터 체력 훈련까지 내 속도에 맞춰 지도해요.", "첫 달은 체험 수강으로 가볍게 시작할 수 있어요."],
+          cta: "혼자 오셔도 금방 친해져요. 편하게 문의 주세요! 😊",
+          sms: { head: "성인반·직장인반 모집", core: "퇴근 후 저녁 수업, 첫 달 체험 가능!", tail: "문의는 도장으로!" },
+          promo: { head: "성인반·직장인반 모집", lead: "퇴근 후 저녁 시간, 기본 동작과 체력을 함께 잡는 성인반이에요.", cta: "첫 달 체험으로 가볍게 시작해 보세요." }
+        }; },
+        polite: function (c) { return {
+          head: "성인반·직장인반 수강생 모집",
+          lead: c.dojang + " 성인반·직장인반 수강생을 모집합니다.",
+          whenFallback: "📅 수업 시간은 도장에서 별도로 안내드립니다.",
+          points: ["직장인을 위한 저녁 시간대 수업을 운영합니다.", "개인의 체력과 목표에 맞추어 지도합니다.", "첫 수업은 부담 없이 체험하실 수 있습니다."],
+          cta: "수업 시간과 수강료는 도장으로 문의해 주시기 바랍니다.",
+          sms: { head: "성인반·직장인반 모집", core: "저녁 시간대 수업, 첫 수업 체험 가능합니다.", tail: "문의는 도장으로." },
+          promo: { head: "성인반·직장인반 모집", lead: "직장인 저녁반과 성인반을 함께 운영합니다.", cta: "수업 시간·수강료 문의를 환영합니다." }
+        }; },
+        energetic: function (c) { return {
+          head: "성인반·직장인반 START!",
+          lead: "퇴근 후 한 시간, 몸이 바뀝니다! 💥 " + c.dojang + " 성인반·직장인반!",
+          whenFallback: "📅 수업 시간은 도장에서 확인해 주세요!",
+          points: ["저녁 시간대 수업!", "체력과 기본기 한 번에!", "첫 달 체험 가능!"],
+          cta: "지금 시작하면 가장 좋아요! 문의 환영! 🔥",
+          sms: { head: "성인반·직장인반 모집!", core: "저녁 수업, 첫 달 체험 가능!", tail: "지금 문의!" },
+          promo: { head: "성인반·직장인반 모집", lead: "퇴근 후 한 시간으로 체력과 기본기를 한 번에!", cta: "지금 문의하고 시작하세요! 🔥" }
+        }; }
+      }
+    },
+
+    sched: {
+      name: "차량·일정 변경", short: "차량·일정 변경", icon: "🚌", tag: "#도장공지", dateLabel: "적용일", tags: ["#태권도장", "#차량운행"],
+      hint: "바뀐 시간과 적용 날짜를 정확히 적어 주세요.",
+      ph: "예: 셔틀 2호차 오전 8시 10분 출발\n정류장 위치는 그대로",
+      tones: {
+        friendly: function (c) { return {
+          head: "차량·수업 일정 변경 안내",
+          lead: "학부모님, 알려드릴 일정 변경이 있어요. 🙏",
+          whenFallback: "📅 적용 날짜는 도장에서 다시 안내드릴게요.",
+          points: ["정류장 위치는 그대로예요.", "아이에게도 따로 안내해 주세요.", "헷갈리지 않게 미리 알려 주세요."],
+          cta: "갑작스러운 변경으로 불편을 드려 죄송해요. 착오 없으시길 바랍니다.",
+          sms: { head: "차량·일정 변경", core: "변경된 시간 확인 부탁드려요!", tail: "문의는 도장으로!" },
+          promo: { head: "차량·수업 일정 변경 안내", lead: "도장을 이용하시는 학부모님께 일정 변경을 안내드립니다.", cta: "확인 부탁드리며 문의는 도장으로 주세요." }
+        }; },
+        polite: function (c) { return {
+          head: "차량 운행·수업 일정 변경 안내",
+          lead: "학부모님께 차량 운행과 수업 일정 변경을 안내드립니다.",
+          whenFallback: "📅 적용 날짜는 도장에서 별도로 안내드립니다.",
+          points: ["정류장 위치는 변동이 없습니다.", "아이에게도 별도로 안내해 주시기 바랍니다.", "변경된 시간을 확인하시어 이용에 참고해 주십시오."],
+          cta: "일정 변경으로 불편을 드려 죄송합니다. 너그러이 양해 부탁드립니다.",
+          sms: { head: "차량·수업 일정 변경", core: "변경된 일정 확인 부탁드립니다.", tail: "문의는 도장으로." },
+          promo: { head: "차량·수업 일정 변경 안내", lead: "차량 운행과 수업 일정이 아래와 같이 변경됩니다.", cta: "확인 부탁드리며 문의 사항은 도장으로 연락 주십시오." }
+        }; },
+        energetic: function (c) { return {
+          head: "차량 시간 변경!",
+          lead: "차량 시간이 바뀝니다! 🚌 아래 내용 꼭 확인해 주세요!",
+          whenFallback: "📅 적용 날짜는 도장에서 확인해 주세요!",
+          points: ["정류장은 그대로!", "아이에게도 꼭 알려 주세요!", "새 시간 확인 필수!"],
+          cta: "헷갈리지 않도록 미리 확인 부탁드려요! 🙏",
+          sms: { head: "차량 시간 변경!", core: "변경된 시간 확인 부탁드려요!", tail: "문의는 도장으로!" },
+          promo: { head: "차량·수업 일정 변경", lead: "차량 시간이 변경됩니다! 확인 부탁드려요.", cta: "문의는 도장으로! 🚌" }
+        }; }
+      }
+    },
+
+    fee: {
+      name: "수련비·미납 안내", short: "수련비·미납", icon: "💳", tag: "#수련비", dateLabel: "납부 기한", tags: ["#도장공지", "#납부안내"],
+      hint: "납부 기한과 금액을 적어 주세요. 금액은 공개 게시에 넣지 마세요.",
+      notice: "수련비 안내는 개별 연락과 '정중한' 어조를 권장합니다. 밴드·플레이스 같은 공개 게시에는 금액과 이름을 넣지 마세요.",
+      ph: "예: 이번 달 수련비 기한은 25일까지\n이체 시 아이 이름을 적어 주세요",
+      tones: {
+        friendly: function (c) { return {
+          head: "수련비 납부 안내",
+          lead: "학부모님, 늘 도장을 믿고 맡겨 주셔서 감사합니다. 😊",
+          whenFallback: "📅 납부 기한은 도장에서 안내드린 날짜까지예요.",
+          points: ["이체하실 때 아이 이름을 적어 주세요.", "이미 납부하셨다면 이 안내는 넘겨 주세요.", "기한이 어려우시면 미리 말씀해 주세요."],
+          cta: "확인 부탁드리며, 궁금한 점은 편하게 연락 주세요. 감사합니다.",
+          sms: { head: "수련비 납부 안내", core: "납부 기한 확인 부탁드려요. 이미 납부하셨다면 넘겨 주세요.", tail: "감사합니다." },
+          promo: { head: "수련비 납부 안내", lead: "학부모님께 수련비 납부 일정을 안내드립니다.", cta: "확인 부탁드립니다." }
+        }; },
+        polite: function (c) { return {
+          head: "수련비 납부 안내",
+          lead: "학부모님께 수련비 납부를 안내드립니다. 바쁘신 중에 죄송합니다.",
+          whenFallback: "📅 납부 기한은 도장에서 안내드린 날짜까지입니다.",
+          points: ["입금 시 수련생 이름을 기재해 주시기 바랍니다.", "이미 납부하신 경우에는 개별로 알려 주시면 확인하겠습니다.", "기한 내 납부가 어려우시면 미리 연락 주십시오."],
+          cta: "늘 협조해 주셔서 감사합니다. 문의 사항은 도장으로 연락 주십시오.",
+          sms: { head: "수련비 납부 안내", core: "납부 기한 확인 부탁드립니다. 이미 납부하셨다면 알려 주십시오.", tail: "감사합니다." },
+          promo: { head: "수련비 납부 안내", lead: "수련비 납부 일정을 안내드립니다. 자세한 내용은 개별 연락드립니다.", cta: "확인 부탁드립니다." }
+        }; },
+        energetic: function (c) { return {
+          head: "수련비 납부 안내",
+          lead: "수련비 납부 안내드립니다! 확인 한 번만 부탁드려요 😊",
+          whenFallback: "📅 납부 기한은 도장 안내를 확인해 주세요!",
+          points: ["입금 시 아이 이름 기재!", "납부하셨다면 알려 주세요!", "기한 조정은 미리 문의!"],
+          cta: "바쁘신 와중에 감사합니다! 오늘도 좋은 하루 보내세요 💛",
+          sms: { head: "수련비 납부 안내", core: "납부 기한 확인 부탁드려요!", tail: "감사합니다." },
+          promo: { head: "수련비 납부 안내", lead: "수련비 납부 일정을 안내드립니다.", cta: "확인 부탁드립니다." }
+        }; }
+      }
+    },
+
+    event: {
+      name: "시즌 행사·체험교실", short: "행사·체험교실", icon: "🎉", tag: "#체험교실", dateLabel: "행사 일정", tags: ["#태권도체험", "#도장행사"],
+      hint: "행사 날짜와 참여 방법, 준비물을 적어 주세요.",
+      ph: "예: 가족과 함께하는 체험교실\n참가 신청은 도장으로\n편한 복장으로 오시면 됩니다",
+      tones: {
+        friendly: function (c) { return {
+          head: "체험교실·행사 안내",
+          lead: c.dojang + "에서 특별한 행사를 준비했어요! 🎉",
+          whenFallback: "📅 행사 날짜는 도장에서 다시 안내드릴게요.",
+          points: ["누구나 참여할 수 있어요.", "신청은 도장으로 연락 주시면 돼요.", "편한 복장으로 오시면 됩니다."],
+          cta: "가족·친구와 함께 오셔도 좋아요. 많이 많이 오세요! 🥰",
+          sms: { head: "체험교실·행사 안내", core: "누구나 참여 가능, 신청은 도장으로!", tail: "많이 오세요!" },
+          promo: { head: "체험교실·행사", lead: "온 가족이 함께 즐길 수 있는 체험교실을 엽니다.", cta: "친구·가족과 함께 오세요! 🎉" }
+        }; },
+        polite: function (c) { return {
+          head: "체험교실·행사 안내",
+          lead: c.dojang + "에서 아래와 같이 행사와 체험교실을 진행합니다.",
+          whenFallback: "📅 행사 날짜는 도장에서 별도로 안내드립니다.",
+          points: ["참여 대상은 누구나 가능합니다.", "참가 신청은 도장으로 연락 주시기 바랍니다.", "편한 복장으로 참석해 주십시오."],
+          cta: "많은 관심과 참여 부탁드립니다.",
+          sms: { head: "체험교실·행사 안내", core: "누구나 참여 가능합니다. 신청은 도장으로.", tail: "" },
+          promo: { head: "체험교실·행사 안내", lead: "행사와 체험교실을 진행합니다. 참여를 환영합니다.", cta: "신청은 도장으로 문의해 주세요." }
+        }; },
+        energetic: function (c) { return {
+          head: "체험교실·행사 OPEN!",
+          lead: "🎉 " + c.dojang + " 체험교실·행사, 지금 신청 받습니다!",
+          whenFallback: "📅 행사 날짜는 도장에서 확인해 주세요!",
+          points: ["누구나 참여 가능!", "신청은 지금 바로!", "편한 복장 OK!"],
+          cta: "친구도 데려오고 함께 즐겨요! 기다릴게요! 🔥",
+          sms: { head: "체험교실·행사!", core: "누구나 참여 가능, 지금 신청!", tail: "친구도 데려오세요!" },
+          promo: { head: "체험교실·행사", lead: "온 가족이 함께 즐기는 체험교실! 지금 신청 받습니다.", cta: "친구·가족과 함께 오세요! 🔥" }
+        }; }
+      }
+    }
+  };
+  var ORDER = ["exam", "vac", "adult", "sched", "fee", "event"];
+
+  /* ---------- state ---------- */
+  var state = { used: 0, code: "", exp: 0, cat: "exam", tone: "friendly", target: "전체" };
+
+  function licensed() { return !!state.code && (state.exp === -1 || state.exp > now()); }
+  function isExpired() { return !!state.code && state.exp > 0 && state.exp <= now(); }
+  function remainingFree() { return Math.max(0, FREE - state.used); }
+  function isLocked() { return !licensed() && remainingFree() <= 0; }
+
+  function loadState() {
+    var u = parseInt(lsGet(K.used), 10);
+    state.used = isFinite(u) && u > 0 ? u : 0;
+    state.code = lsGet(K.code) || "";
+    var e = lsGet(K.exp);
+    if (e === "unlimited") { state.exp = -1; }
+    else { var n = parseInt(e, 10); state.exp = isFinite(n) && n > 0 ? n : 0; }
+  }
+
+  /* ---------- render: header / quota ---------- */
+  function renderQuota() {
+    var q = $("#quota"), txt, cls = "";
+    if (licensed() && state.exp === -1) { txt = "이용권 · 무제한"; cls = "ok"; }
+    else if (licensed()) {
+      var days = Math.ceil((state.exp - now()) / 86400000);
+      txt = "이용권 · D-" + Math.max(days, 0); cls = "ok";
+    } else if (isExpired()) { txt = "이용권 만료"; cls = "warn"; }
+    else if (remainingFree() > 0) { txt = "무료 " + FREE + "회 중 " + remainingFree() + "회 남음"; }
+    else { txt = "무료 체험 종료"; cls = "warn"; }
+    q.textContent = txt;
+    q.className = "quota" + (cls ? " " + cls : "");
+  }
+
+  function renderLicState() {
+    var s = $("#licState");
+    if (licensed() && state.exp === -1) { s.textContent = "무제한 이용권"; s.className = "lic-state on"; }
+    else if (licensed()) { s.textContent = "이용권 사용 중"; s.className = "lic-state on"; }
+    else if (isExpired()) { s.textContent = "이용권 만료"; s.className = "lic-state"; }
+    else { s.textContent = "무료 체험 " + remainingFree() + "/" + FREE; s.className = "lic-state"; }
+  }
+
+  function renderLock() {
+    var locked = isLocked();
+    $("#lockBanner").hidden = !locked;
+    $("#licensePanel").classList.toggle("locked", locked);
+    $("#generate").classList.toggle("is-locked", locked);
+    $("#genLabel").textContent = locked ? "이용권 코드를 입력해 주세요" : "1분 만에 3가지 버전 만들기";
+    $("#licHint").textContent = locked
+      ? "이용권 코드를 입력하면 바로 이어서 만들 수 있습니다. 코드는 대소문자 구분 없이 입력됩니다."
+      : "무료로 3회까지 만들 수 있습니다. 코드는 대소문자 구분 없이 입력됩니다.";
+    $("#ctaNote").textContent = locked
+      ? "무료 체험을 모두 사용했습니다 · 코드는 아래 이용권 코드 칸에 입력하세요"
+      : "밴드 · 문자 · 당근/플레이스 문안이 한 번에 나옵니다";
+    if (locked) {
+      $("#emptyState").querySelector("strong").textContent = "무료 체험을 모두 사용했습니다";
+      $("#emptyState").querySelector("p").textContent = "이용권 코드를 입력하면 계속 만들 수 있습니다.";
+    } else {
+      $("#emptyState").querySelector("strong").textContent = "아직 만든 문안이 없습니다";
+      $("#emptyState").querySelector("p").innerHTML = "소식 종류를 고르고 <b>1분 만에 3가지 버전 만들기</b>를 누르면 여기에 한 번에 나옵니다.";
+    }
+    $("#emptyState").hidden = $("#outList").children.length > 0;
+  }
+
+  /* ---------- build form controls ---------- */
+  function buildControls() {
+    var cats = $("#cats");
+    ORDER.forEach(function (id) {
+      var c = CATS[id];
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "cat";
+      b.setAttribute("data-cat", id);
+      b.setAttribute("aria-pressed", "false");
+      b.setAttribute("title", c.name);
+      b.innerHTML = '<span class="ic" aria-hidden="true">' + c.icon + "</span><span>" + (c.short || c.name) + "</span>";
+      b.addEventListener("click", function () { setCat(id); });
+      cats.appendChild(b);
+    });
+
+    var tg = $("#targets");
+    TARGETS.forEach(function (t) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = t;
+      b.setAttribute("data-target", t);
+      b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", function () { setTarget(t); });
+      tg.appendChild(b);
+    });
+
+    var tn = $("#tones");
+    TONES.forEach(function (t) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = t.label;
+      b.setAttribute("data-tone", t.id);
+      b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", function () { setTone(t.id); });
+      tn.appendChild(b);
+    });
+  }
+
+  function press(sel, attr, val) {
+    $$(sel).forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute(attr) === val ? "true" : "false");
+    });
+  }
+
+  function setCat(id, quiet) {
+    if (!CATS[id]) { return; }
+    state.cat = id;
+    press("#cats .cat", "data-cat", id);
+    var c = CATS[id];
+    $("#catHint").textContent = c.hint || "";
+    var notice = $("#catNotice");
+    if (c.notice) { notice.textContent = c.notice; notice.hidden = false; }
+    else { notice.hidden = true; notice.textContent = ""; }
+    $("#inBrief").setAttribute("placeholder", c.ph);
+    if (quiet !== true) { lsSet(K.cat, id); }
+  }
+
+  function setTarget(t) {
+    state.target = t;
+    press("#targets button", "data-target", t);
+    lsSet(K.target, t);
+  }
+
+  function setTone(id) {
+    if (!CATS.exam.tones[id]) { return; }
+    state.tone = id;
+    press("#tones button", "data-tone", id);
+    lsSet(K.tone, id);
+  }
+
+  /* ---------- text building ---------- */
+  function whoGroup(who) {
+    if (who === "유치부") { return "유치부 친구들"; }
+    if (who === "초등부") { return "초등부 친구들"; }
+    if (who === "중고등부") { return "중고등부 친구들"; }
+    if (who === "성인") { return "성인반 수강생"; }
+    return "우리 도장 수련생";
+  }
+
+  function fmtDate(v) {
+    if (!v) { return ""; }
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
+    if (!m) { return v; }
+    var d = new Date(parseInt(m[1], 10), parseInt(m[2], 10) - 1, parseInt(m[3], 10));
+    if (isNaN(d.getTime())) { return v; }
+    var wd = "일월화수목금토".charAt(d.getDay());
+    return parseInt(m[2], 10) + "월 " + parseInt(m[3], 10) + "일 (" + wd + ")";
+  }
+
+  function parsePoints(raw) {
+    if (!raw) { return []; }
+    var parts = raw.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+    if (parts.length === 1) {
+      var pieces = parts[0].split(/[,·•]/).map(function (s) { return s.trim(); }).filter(Boolean);
+      var good = pieces.every(function (s) { return s.length >= 4; });
+      if (pieces.length > 1 && good) { parts = pieces; }
+    }
+    return parts.map(function (s) { return s.replace(/^[-*•·]\s*/, ""); })
+      .filter(function (s) { return s.length > 0; }).slice(0, 4);
+  }
+
+  function buildCtx() {
+    var name = ($("#inName").value || "").trim();
+    var region = ($("#inRegion").value || "").trim();
+    var dateText = fmtDate($("#inDate").value);
+    var timeText = ($("#inTime").value || "").trim();
+    var brief = $("#inBrief").value || "";
+    return {
+      dojang: name || "○○태권도장",
+      named: !!name,
+      region: region,
+      who: state.target,
+      whoGroup: whoGroup(state.target),
+      dateText: dateText,
+      timeText: timeText,
+      when: [dateText, timeText].filter(Boolean).join(" "),
+      points: parsePoints(brief),
+      brief: brief.trim()
+    };
+  }
+
+  function str(s) { return typeof s === "string" ? s : ""; }
+
+  function renderBand(c, t) {
+    var lines = [];
+    lines.push("📢 [" + c.dojang + "] " + str(t.head));
+    lines.push("");
+    lines.push(str(t.lead));
+    lines.push("");
+    var dl = CATS[state.cat].dateLabel || "일정";
+    lines.push(c.when ? "📅 " + dl + " · " + c.when : str(t.whenFallback));
+    var pts = c.points.length ? c.points : t.points;
+    for (var i = 0; i < pts.length && i < 5; i++) { lines.push("· " + pts[i]); }
+    lines.push("");
+    lines.push(str(t.cta));
+    lines.push("— " + c.dojang);
+    return lines.join("\n");
+  }
+
+  function renderSms(c, t) {
+    var s = "[" + c.dojang + "] ";
+    if (c.who !== "전체") { s += c.who + " "; }
+    s += str(t.sms.head);
+    if (c.when) { s += " " + c.when; }
+    var core = (c.points[0] || t.sms.core || "").trim();
+    if (core) {
+      s += ". " + core;
+      if (!/[.!?~]$/.test(core)) { s += "."; }
+    }
+    if (t.sms.tail) { s += " " + t.sms.tail; }
+    return s;
+  }
+
+  function makeTags(c) {
+    var list = ["#태권도"];
+    if (c.region) {
+      c.region.split(/\s+/).filter(function (w) { return w.length > 1; }).slice(0, 2).forEach(function (w) {
+        list.push("#" + w.replace(/[^\p{L}\p{N}○]/gu, "") + "태권도");
+      });
+    }
+    var cat = CATS[state.cat];
+    list.push(cat.tag);
+    (cat.tags || []).forEach(function (x) { list.push(x); });
+    list.push("#태권도장");
+    var out = [];
+    list.forEach(function (x) { if (x && x !== "#" && out.indexOf(x) < 0) { out.push(x); } });
+    return out.slice(0, 6).join(" ");
+  }
+
+  function renderPlace(c, t) {
+    var out = [];
+    out.push((c.region ? c.region + " " : "") + c.dojang + " · " + str(t.promo.head));
+    out.push("");
+    out.push(str(t.promo.lead));
+    var pts = (c.points.length ? c.points : t.points).slice(0, 3);
+    if (pts.length) {
+      out.push("");
+      pts.forEach(function (p) { out.push("✔ " + p); });
+    }
+    if (c.when) { out.push(""); out.push("📅 " + (CATS[state.cat].dateLabel || "일정") + " · " + c.when); }
+    out.push("");
+    out.push("👉 " + str(t.promo.cta));
+    out.push("");
+    out.push(makeTags(c));
+    return out.join("\n");
+  }
+
+  function byteLen(s) {
+    var b = 0;
+    for (var i = 0; i < s.length; i++) { b += s.charCodeAt(i) > 127 ? 2 : 1; }
+    return b;
+  }
+
+  function buildOutputs() {
+    var c = buildCtx();
+    var t = CATS[state.cat].tones[state.tone](c);
+    return {
+      ctx: c,
+      list: [
+        { ch: "band", name: "학부모 밴드·카카오톡", icon: "📣", text: renderBand(c, t) },
+        { ch: "sms", name: "문자(SMS·LMS)", icon: "✉️", text: renderSms(c, t) },
+        { ch: "place", name: "당근·네이버 플레이스 소식", icon: "📍", text: renderPlace(c, t) }
+      ]
+    };
+  }
+
+  /* ---------- paint ---------- */
+  function metaFor(o) {
+    if (o.ch === "sms") {
+      var b = byteLen(o.text);
+      return o.text.length + "자 · " + b + "바이트 · " + (b > 90 ? "LMS" : "SMS");
+    }
+    return o.text.length + "자";
+  }
+
+  function paint(list) {
+    var wrap = $("#outList");
+    wrap.innerHTML = "";
+    list.forEach(function (o) {
+      var card = document.createElement("article");
+      card.className = "out-card";
+      card.setAttribute("data-ch", o.ch);
+      card.innerHTML =
+        '<span class="tape" aria-hidden="true"></span>' +
+        '<div class="out-head">' +
+          '<span class="out-title">' + o.icon + " " + o.name + "</span>" +
+          '<span class="out-meta">' + metaFor(o) + "</span>" +
+        "</div>" +
+        '<pre class="out-text"></pre>' +
+        '<div class="out-foot"><span class="copy-note"></span>' +
+          '<button type="button" class="copy">복사</button></div>';
+      card.querySelector(".out-text").textContent = o.text;
+      var btn = card.querySelector(".copy");
+      var note = card.querySelector(".copy-note");
+      btn.addEventListener("click", function () {
+        copyText(o.text).then(function (ok) {
+          if (ok) {
+            btn.textContent = "복사됨 ✓";
+            btn.classList.add("done");
+            note.textContent = "붙여 넣을 곳으로 이동하세요";
+            toast("복사했습니다. 밴드나 문자에 붙여 넣으세요.");
+          } else {
+            btn.textContent = "복사 실패";
+            toast("복사가 되지 않았습니다. 문안을 길게 눌러 직접 복사해 주세요.");
+          }
+          clearTimeout(btn._t);
+          btn._t = setTimeout(function () {
+            btn.textContent = "복사";
+            btn.classList.remove("done");
+            note.textContent = "";
+          }, 1900);
+        });
+      });
+      wrap.appendChild(card);
+    });
+    $("#emptyState").hidden = true;
+    $("#resultMeta").textContent = "복사해서 붙여 넣으세요";
+  }
+
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      var done = false;
+      function finish(ok) { if (!done) { done = true; resolve(ok); } }
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { finish(true); }, function () { finish(fallback(text)); });
+          setTimeout(function () { if (!done) { finish(fallback(text)); } }, 1200);
+          return;
+        }
+      } catch (e) {}
+      finish(fallback(text));
+    });
+  }
+
+  function fallback(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      ta.style.left = "0";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+
+  /* ---------- toast / seal / dial ---------- */
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $("#toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2600);
+  }
+
+  function animateGo() {
+    var arc = $("#dialArc");
+    arc.classList.remove("run");
+    void arc.getBoundingClientRect();
+    arc.classList.add("run");
+    var seal = $("#seal");
+    seal.classList.remove("show");
+    void seal.getBoundingClientRect();
+    seal.classList.add("show");
+  }
+
+  /* ---------- generate ---------- */
+  var busy = false;
+  function generate() {
+    if (busy) { return; }
+    busy = true;
+    setTimeout(function () { busy = false; }, 300);
+    if (isLocked()) {
+      $("#lockBanner").hidden = false;
+      $("#licensePanel").classList.add("locked");
+      renderLock();
+      $("#codeInput").focus();
+      $("#codeInput").scrollIntoView({ block: "center", behavior: "smooth" });
+      toast("무료 체험을 모두 사용했습니다. 이용권 코드를 입력해 주세요.");
+      return;
+    }
+    var built = buildOutputs();
+    paint(built.list);
+    if (!licensed()) {
+      state.used += 1;
+      lsSet(K.used, String(state.used));
+    }
+    renderQuota();
+    renderLicState();
+    renderLock();
+    animateGo();
+    saveForm();
+    if (!built.ctx.named) {
+      var nameEl = $("#inName");
+      nameEl.classList.add("hl");
+      setTimeout(function () { nameEl.classList.remove("hl"); }, 1600);
+      toast("도장명이 비어 있어 '○○태권도장'으로 만들었습니다.");
+    }
+  }
+
+  /* ---------- license ---------- */
+  function setMsg(text, kind) {
+    var m = $("#codeMsg");
+    m.textContent = text;
+    m.className = "msg" + (kind ? " " + kind : "");
+    m.hidden = !text;
+  }
+
+  function applyCode() {
+    var el = $("#codeInput");
+    var raw = el.value || "";
+    var norm = raw.trim().toUpperCase().replace(/[\s-]/g, "");
+    if (!raw.trim()) {
+      setMsg("코드를 입력해 주세요.", "err");
+      el.focus();
+      return;
+    }
+    var hit = null;
+    Object.keys(CODES).forEach(function (k) {
+      if (k.replace(/-/g, "") === norm) { hit = k; }
+    });
+    if (!hit) {
+      setMsg("사용할 수 없는 코드입니다. 코드를 다시 확인해 주세요.", "err");
+      el.setAttribute("aria-invalid", "true");
+      var p = $("#licensePanel");
+      p.classList.remove("shake");
+      void p.getBoundingClientRect();
+      p.classList.add("shake");
+      el.focus();
+      return;
+    }
+    var plan = CODES[hit];
+    state.code = hit;
+    state.exp = plan.days ? now() + plan.days * 86400000 : -1;
+    lsSet(K.code, hit);
+    lsSet(K.exp, state.exp === -1 ? "unlimited" : String(state.exp));
+    el.removeAttribute("aria-invalid");
+    el.value = "";
+    setMsg(plan.days ? "이용권이 적용되었습니다. " + plan.days + "일 동안 계속 만들 수 있습니다." : "무제한 이용권이 적용되었습니다.", "ok");
+    renderQuota();
+    renderLicState();
+    renderLock();
+    $("#lockBanner").hidden = true;
+    toast("이용권이 적용되었습니다 · " + plan.plan);
+  }
+
+  /* ---------- form persistence ---------- */
+  function saveForm() {
+    lsSet(K.name, $("#inName").value.trim());
+    lsSet(K.region, $("#inRegion").value.trim());
+    lsSet(K.cat, state.cat);
+    lsSet(K.tone, state.tone);
+    lsSet(K.target, state.target);
+  }
+
+  function restoreForm() {
+    var name = lsGet(K.name), region = lsGet(K.region);
+    if (name) { $("#inName").value = name; }
+    if (region) { $("#inRegion").value = region; }
+    var cat = lsGet(K.cat);
+    setCat(cat && CATS[cat] ? cat : "exam", true);
+    var tone = lsGet(K.tone);
+    setTone(CATS.exam.tones[tone] ? tone : "friendly");
+    var tgt = lsGet(K.target);
+    setTarget(TARGETS.indexOf(tgt) >= 0 ? tgt : "전체");
+  }
+
+  /* ---------- demo fill ---------- */
+  function nextFriday() {
+    var d = new Date();
+    var add = (5 - d.getDay() + 7) % 7;
+    if (add === 0) { add = 7; }
+    d.setDate(d.getDate() + add);
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+
+  function fillDemo() {
+    if (!$("#inName").value.trim()) { $("#inName").value = "한빛태권도장"; }
+    if (!$("#inRegion").value.trim()) { $("#inRegion").value = "○○시 ○○동"; }
+    if (!$("#inDate").value) { $("#inDate").value = nextFriday(); }
+    if (!$("#inTime").value.trim()) { $("#inTime").value = "오후 3시"; }
+    if (!$("#inBrief").value.trim()) {
+      $("#inBrief").value = CATS[state.cat].ph.replace(/^예:\s*/, "");
+    }
+    toast("예시를 채웠습니다. 도장 이름과 내용만 바꿔 쓰세요.");
+  }
+
+  /* ---------- wide attribute ---------- */
+  function syncWide() {
+    var wide = window.matchMedia("(min-width: 900px)").matches;
+    if (wide) { document.documentElement.setAttribute("data-wide", "true"); }
+    else { document.documentElement.removeAttribute("data-wide"); }
+  }
+
+  /* ---------- init ---------- */
+  function init() {
+    buildControls();
+    loadState();
+    restoreForm();
+    renderQuota();
+    renderLicState();
+    renderLock();
+    syncWide();
+    window.addEventListener("resize", syncWide);
+
+    $("#generate").addEventListener("click", generate);
+    $("#applyCode").addEventListener("click", applyCode);
+    $("#codeInput").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); applyCode(); }
+    });
+    $("#fillDemo").addEventListener("click", fillDemo);
+    document.addEventListener("keydown", function (e) {
+      if ((e.metaKey || e.ctrlKey) && e.key === "Enter") { generate(); }
+    });
+    [$("#inName"), $("#inRegion")].forEach(function (el) {
+      el.addEventListener("change", saveForm);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
