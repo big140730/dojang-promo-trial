@@ -322,6 +322,93 @@ input.hl{border-color:var(--red);box-shadow:0 0 0 3px rgba(178,58,43,.13)}
   box-shadow:0 8px 18px -12px rgba(168,52,36,.9)}
 .mailcta:hover{filter:brightness(1.06)}
 .hint a{color:var(--gold);font-weight:700;text-decoration:underline}
+/* ===== paywall (정식판 안내) : PAYWALL:START ===== */
+.paywall{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 16px 40px}
+.paywall[hidden]{display:none}
+.pw-card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.pw-head{position:relative;padding:22px 18px 20px;color:#f7f3ea;
+  background:radial-gradient(120% 150% at 6% -25%, #2a3c63 0%, #1a2748 58%, #131e36 100%)}
+.pw-head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;
+  background:repeating-linear-gradient(90deg,#b8352a 0 25%,#2b4c85 25% 50%)}
+.pw-badge{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:-.1px;
+  background:rgba(255,212,105,.16);border:1px solid rgba(255,212,105,.45);color:#ffd469;
+  border-radius:999px;padding:4px 10px}
+.pw-head h2{margin-top:10px;font-family:var(--font-title);font-weight:400;font-size:22px;
+  line-height:1.32;letter-spacing:-.3px;word-break:keep-all}
+.pw-head p{margin-top:8px;font-size:13px;line-height:1.6;color:#c9d1e2;word-break:keep-all;max-width:56ch}
+.pw-body{padding:16px 16px 20px;display:grid;gap:18px}
+.pw-diff{display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  background:rgba(169,130,42,.1);border:1px solid rgba(169,130,42,.3);border-radius:12px;
+  padding:10px 12px;font-size:12.5px;color:var(--ink2);line-height:1.45;word-break:keep-all}
+.pw-diff b{font-family:var(--font-title);font-size:20px;color:var(--ink);font-weight:400}
+.pw-diff .arrow{color:#a9822a;font-weight:800}
+.pw-diff .txt{margin-left:auto;font-size:11.5px;color:var(--ink3)}
+.pw-plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pw-plan{border:1px solid var(--line);border-radius:14px;padding:12px 12px 10px;background:var(--paper)}
+.pw-plan.pro{border-color:#a9822a;box-shadow:0 0 0 3px rgba(169,130,42,.13)}
+.pw-plan-h{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.pw-plan-h span{font-size:12px;font-weight:800;color:var(--ink2);letter-spacing:-.2px}
+.pw-plan.pro .pw-plan-h span{color:var(--red)}
+.pw-plan-h em{font-style:normal;font-size:11px;font-weight:800;color:#a9822a}
+.pw-plan ul{list-style:none;margin:9px 0 0;padding:0;display:grid;gap:6px}
+.pw-plan li{font-size:11.5px;line-height:1.42;color:var(--ink3);padding-left:13px;position:relative;word-break:keep-all}
+.pw-plan li::before{content:"";position:absolute;left:0;top:5px;width:5px;height:5px;border-radius:50%;background:var(--line)}
+.pw-plan li b{color:var(--ink);font-weight:800}
+.pw-plan.pro li::before{background:#a9822a}
+.pw-plan.pro li b{font-size:12.5px}
+.pw-sect-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  border-top:1px dashed var(--line);padding-top:16px}
+.pw-sect-h h3{font-family:var(--font-title);font-weight:400;font-size:16px;letter-spacing:-.2px}
+.pw-sect-h p{font-size:11.5px;color:var(--ink3)}
+.pw-prods{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.pw-prods li{border:1px solid var(--line);border-radius:13px;padding:11px 12px;background:var(--paper)}
+.pw-prods li.on{border-color:var(--red);box-shadow:0 0 0 3px rgba(178,58,43,.09)}
+.pw-prod-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.pw-no{font-size:10.5px;font-weight:800;letter-spacing:.2px;color:#fff;background:var(--ink2);
+  border-radius:999px;padding:2px 8px}
+.pw-prods li.on .pw-no{background:var(--red)}
+.pw-pick{font-size:10.5px;font-weight:800;color:var(--red);border:1px solid rgba(178,58,43,.35);
+  border-radius:999px;padding:2px 8px}
+.pw-prods h4{margin:7px 0 0;font-size:13px;font-weight:800;letter-spacing:-.25px;line-height:1.35}
+.pw-prods p{margin-top:3px;font-size:11.5px;color:var(--ink3);line-height:1.45;word-break:keep-all}
+.pw-prod-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.pw-prod-foot b{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.3px}
+.pw-tag{font-size:10.5px;font-weight:700;color:var(--ink3);background:rgba(24,36,68,.07);
+  border-radius:999px;padding:2px 8px}
+.pw-wait{font-size:10.5px;font-weight:800;color:#8f6d1c;background:rgba(169,130,42,.14);
+  border:1px solid rgba(169,130,42,.32);border-radius:999px;padding:2px 8px}
+.pw-gig{font-size:10.5px;font-weight:800;color:#fff;background:var(--red);border-radius:999px;
+  padding:2px 8px;text-decoration:none}
+.pw-buy{border:1px solid var(--line);border-radius:14px;padding:14px 13px;background:var(--paper)}
+.pw-buy h3{font-family:var(--font-title);font-weight:400;font-size:16px;letter-spacing:-.2px}
+.pw-buy ol{margin:9px 0 0;padding-left:18px;display:grid;gap:6px}
+.pw-buy li{font-size:12px;line-height:1.5;color:var(--ink2);word-break:keep-all}
+.pw-buy li b{color:var(--ink)}
+.pw-cta{display:grid;gap:8px;margin-top:13px}
+@media (min-width:560px){.pw-cta{grid-template-columns:minmax(0,1fr) auto}}
+.pw-mail{display:block;text-align:center;text-decoration:none;background:linear-gradient(180deg,#c1452f,#a83424);
+  color:#fff;border-radius:12px;padding:14px 12px;font-family:var(--font-title);font-size:15.5px;
+  letter-spacing:.2px;box-shadow:0 10px 22px -12px rgba(168,52,36,.85)}
+.pw-copy{border:1px solid var(--ink3);background:var(--card);color:var(--ink);border-radius:12px;
+  padding:12px 14px;font-size:12.5px;font-weight:800;cursor:pointer;min-height:46px}
+.pw-copy.done{background:var(--green);border-color:var(--green);color:var(--on-green)}
+.pw-alt{margin-top:8px;font-size:11.5px;color:var(--ink3);line-height:1.5;word-break:keep-all}
+.pw-kmong{margin-top:10px;font-size:11.5px;color:var(--ink2);line-height:1.55;word-break:keep-all;
+  background:rgba(24,36,68,.045);border-radius:10px;padding:9px 10px}
+.pw-small{font-size:11px;color:var(--ink3);line-height:1.6;word-break:keep-all;
+  display:grid;gap:4px;border-top:1px dashed var(--line);padding-top:12px}
+.pw-close{justify-self:start;border:0;background:none;color:var(--ink3);font-size:12px;
+  text-decoration:underline;cursor:pointer;padding:2px 0}
+.pw-link{display:inline-block;margin-top:9px;border:0;background:none;padding:0;cursor:pointer;
+  color:var(--red);font-size:12px;font-weight:800;text-decoration:underline;letter-spacing:-.2px}
+.pw-jump{margin-top:9px;width:100%;border:1px solid #a9822a;background:transparent;
+  color:var(--ink);border-radius:10px;padding:10px;font-size:12.5px;font-weight:800;cursor:pointer;min-height:44px}
+@media (min-width:760px){
+  .pw-prods{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pw-plans{gap:12px}
+  .pw-buy{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+}
+/* ===== paywall : PAYWALL:END ===== */
 </style>
 </head>
 <body>
@@ -422,13 +509,14 @@ input.hl{border-color:var(--red);box-shadow:0 0 0 3px rgba(178,58,43,.13)}
       </div>
       <div class="lock" id="lockBanner" role="status" hidden>
         <strong>무료 체험 3회를 모두 사용했어요</strong>
-        <p>정식 이용권은 크몽 <b>도장홍보연구소</b> 상품으로 <b>심사 중</b>이라, 아직 구매 페이지가 열리지 않습니다.</p>
-        <p>심사를 기다리지 않고 이어서 만드시려면 아래로 <b>사전 문의</b>를 주세요. 도장명·지역만 적어 보내 주시면 정식판과 이용 안내를 <b>1:1로 바로</b> 보내 드립니다.</p>
-        <p class="price-note">정식 이용권 29,000원(PDF 24쪽 + 생성기 30일) · 39,000원(+30분 문자 진단) · PDF만 19,000원</p>
-        <a class="mailcta" href="mailto:big7515@naver.com?subject=%5B%EB%8F%84%EC%9E%A5%ED%99%8D%EB%B3%B4%201%EB%B6%84%20%EC%83%9D%EC%84%B1%EA%B8%B0%5D%20%EC%A0%95%EC%8B%9D%20%EC%9D%B4%EC%9A%A9%EA%B6%8C%20%EC%82%AC%EC%A0%84%20%EB%AC%B8%EC%9D%98&body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.%20%EB%8F%84%EC%9E%A5%ED%99%8D%EB%B3%B4%201%EB%B6%84%20%EC%83%9D%EC%84%B1%EA%B8%B0%20%EC%A0%95%EC%8B%9D%20%EC%9D%B4%EC%9A%A9%EA%B6%8C%EC%9D%84%20%EC%82%AC%EC%A0%84%20%EB%AC%B8%EC%9D%98%ED%95%A9%EB%8B%88%EB%8B%A4.%0D%0A%0D%0A%EB%8F%84%EC%9E%A5%EB%AA%85%3A%0D%0A%EC%A7%80%EC%97%AD%3A%0D%0A%ED%95%84%EC%9A%94%ED%95%9C%20%EA%B5%AC%EC%84%B1%3A%20PDF%EB%A7%8C%2019%2C000%EC%9B%90%20/%20PDF%2B%EC%83%9D%EC%84%B1%EA%B8%B0%2029%2C000%EC%9B%90%20/%20%2B%EB%AC%B8%EC%9E%90%20%EC%A7%84%EB%8B%A8%2039%2C000%EC%9B%90%0D%0A%0D%0A%EA%B0%90%EC%82%AC%ED%95%A9%EB%8B%88%EB%8B%A4.">메일로 사전 문의하기 →</a>
+        <p>정식판은 <b>횟수 제한 없이</b> 같은 화면에서 계속 만들 수 있습니다. 지금 만든 문안은 지워지지 않습니다.</p>
+        <p class="price-note">정식판 22,000원부터 · 구성과 신청 방법은 아래 <b>정식판 안내</b>에 있습니다.</p>
+        <a class="mailcta" href="mailto:big140730@gmail.com?subject=%5B%EB%8F%84%EC%9E%A5%ED%99%8D%EB%B3%B4%EC%97%B0%EA%B5%AC%EC%86%8C%5D%20%EC%A0%95%EC%8B%9D%ED%8C%90%20%EC%8B%A0%EC%B2%AD%20%E2%80%94%202%ED%98%B8%20%EB%8F%84%EC%9E%A5%20%EC%83%9D%EC%84%B1%EA%B8%B0&body=%C2%B7%20%EC%83%81%ED%92%88%3A%202%ED%98%B8%20%EB%8F%84%EC%9E%A5%20%ED%99%8D%EB%B3%B4%201%EB%B6%84%20%EC%83%9D%EC%84%B1%EA%B8%B0%20%EC%A0%95%EC%8B%9D%ED%8C%90%20%2822%2C000%EC%9B%90%29%0A%C2%B7%20%EB%8F%84%EC%9E%A5%EB%AA%85%3A%0A%C2%B7%20%EC%A7%80%EC%97%AD%3A%0A%C2%B7%20%EB%B0%9B%EC%9C%BC%EC%8B%A4%20%EB%A9%94%EC%9D%BC%3A%0A%C2%B7%20%EA%B6%81%EA%B8%88%ED%95%9C%20%EC%A0%90%3A%0A%0A%EC%9C%84%20%EB%82%B4%EC%9A%A9%EC%9D%84%20big140730%40gmail.com%20%EC%9C%BC%EB%A1%9C%20%EB%B3%B4%EB%82%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94.">정식판 신청서 보내기 →</a>
+        <button type="button" class="pw-jump" id="pwJump">정식판 구성·가격 보기</button>
       </div>
-      <p class="hint" id="orderNotice">정식 이용권은 크몽 <b>도장홍보연구소</b>에서 심사 중입니다. 심사 전 사전 문의·구매는 <a href="mailto:big7515@naver.com?subject=%5B%EB%8F%84%EC%9E%A5%ED%99%8D%EB%B3%B4%201%EB%B6%84%20%EC%83%9D%EC%84%B1%EA%B8%B0%5D%20%EC%A0%95%EC%8B%9D%20%EC%9D%B4%EC%9A%A9%EA%B6%8C%20%EC%82%AC%EC%A0%84%20%EB%AC%B8%EC%9D%98&body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.%20%EB%8F%84%EC%9E%A5%ED%99%8D%EB%B3%B4%201%EB%B6%84%20%EC%83%9D%EC%84%B1%EA%B8%B0%20%EC%A0%95%EC%8B%9D%20%EC%9D%B4%EC%9A%A9%EA%B6%8C%EC%9D%84%20%EC%82%AC%EC%A0%84%20%EB%AC%B8%EC%9D%98%ED%95%A9%EB%8B%88%EB%8B%A4.%0D%0A%0D%0A%EB%8F%84%EC%9E%A5%EB%AA%85%3A%0D%0A%EC%A7%80%EC%97%AD%3A%0D%0A%ED%95%84%EC%9A%94%ED%95%9C%20%EA%B5%AC%EC%84%B1%3A%20PDF%EB%A7%8C%2019%2C000%EC%9B%90%20/%20PDF%2B%EC%83%9D%EC%84%B1%EA%B8%B0%2029%2C000%EC%9B%90%20/%20%2B%EB%AC%B8%EC%9E%90%20%EC%A7%84%EB%8B%A8%2039%2C000%EC%9B%90%0D%0A%0D%0A%EA%B0%90%EC%82%AC%ED%95%A9%EB%8B%88%EB%8B%A4.">big7515@naver.com</a> 으로 주시면 1:1 발급 안내를 드립니다.</p>
+      <p class="hint" id="orderNotice">정식판은 <b>횟수 제한 없이</b> 계속 쓸 수 있는 파일입니다. 1호 19,000 · 2호 22,000 · 3호 25,000 · 4호 29,000원</p>
       <p class="hint" id="licHint">무료로 3회까지 만들 수 있습니다.</p>
+      <button type="button" class="pw-link" id="pwLink">정식판 구성·가격 보기 →</button>
     </section>
 
 
@@ -463,11 +551,179 @@ input.hl{border-color:var(--red);box-shadow:0 0 0 3px rgba(178,58,43,.13)}
   </div>
 </main>
 
+<!-- PAYWALL:START -->
+<section class="paywall" id="paywall" hidden aria-labelledby="pwTitle">
+  <div class="pw-card">
+    <div class="pw-head">
+      <span class="pw-badge">무료 체험 3회 사용 완료</span>
+      <h2 id="pwTitle">정식판은 횟수 제한 없이 계속 씁니다</h2>
+      <p>지금까지 만든 문안은 지워지지 않습니다. 정식판 파일을 받으시면 같은 화면에서 몇 번이든 다시 만들 수 있습니다.</p>
+    </div>
+    <div class="pw-body">
+
+      <div class="pw-diff">
+        <b>3회</b><span class="arrow">→</span><b>∞</b>
+        <span class="txt">횟수 말고 달라지는 것은 없습니다</span>
+      </div>
+
+      <div class="pw-plans">
+        <div class="pw-plan">
+          <div class="pw-plan-h"><span>지금 · 무료 체험</span></div>
+          <ul><li>생성 <b>3회</b> — 모두 사용</li><li>결과 3종 세트(밴드·문자·당근/플레이스)</li><li>복사 가능</li><li>기록은 이 브라우저에만</li></ul>
+        </div>
+        <div class="pw-plan pro">
+          <div class="pw-plan-h"><span>정식판 · 무제한</span><em>22,000원부터</em></div>
+          <ul><li>생성 <b>횟수 제한 없음</b></li><li>결과 3종 세트 그대로</li><li>복사·저장 그대로</li><li>파일 1개 · 설치·로그인 없음</li></ul>
+        </div>
+      </div>
+
+      <div class="pw-sect-h">
+        <h3>정식판 구성 (1~4호)</h3>
+        <p>크몽 판매가와 같은 가격입니다</p>
+      </div>
+      <ul class="pw-prods">
+        <li class="">
+          <div class="pw-prod-top"><span class="pw-no">1호</span></div>
+          <h4>태권도장 홍보 세팅 30일 키트</h4>
+          <p>PDF 24쪽 + 복붙 문안 20종 (도장 홍보 순서·체크리스트)</p>
+          <div class="pw-prod-foot"><b>19,000원</b><span class="pw-wait" data-gig="907332">크몽 심사 중</span></div>
+        </li>
+        <li class="on">
+          <div class="pw-prod-top"><span class="pw-no">2호</span><span class="pw-pick">이 화면의 도구</span></div>
+          <h4>도장 홍보 1분 생성기 정식판</h4>
+          <p>지금 이 화면의 도구 그대로 · 횟수 제한 없음 · 파일 1개</p>
+          <div class="pw-prod-foot"><b>22,000원</b><span class="pw-tag">1호 키트와 묶으면 29,000원</span><span class="pw-tag">메일로 신청</span></div>
+        </li>
+        <li class="">
+          <div class="pw-prod-top"><span class="pw-no">3호</span></div>
+          <h4>학부모 상담 화법 20개 + 문자 20종</h4>
+          <p>PDF 43쪽 + 문자·카톡 템플릿 20종</p>
+          <div class="pw-prod-foot"><b>25,000원</b><span class="pw-wait" data-gig="908490">크몽 심사 중</span></div>
+        </li>
+        <li class="">
+          <div class="pw-prod-top"><span class="pw-no">4호</span></div>
+          <h4>학원 공지·홍보 생성기 6업종 108조합</h4>
+          <p>6업종×6소식×3어조 도구 + 문안 표본 36장 + 이용안내서</p>
+          <div class="pw-prod-foot"><b>29,000원</b><span class="pw-wait" data-gig="908551">크몽 심사 중</span></div>
+        </li>
+      </ul>
+
+      <div class="pw-buy">
+        <h3>지금 신청하는 방법</h3>
+        <ol>
+          <li>아래 <b>신청서 보내기</b>를 누르면 메일 창이 열립니다. 상품·도장명·지역·받으실 메일만 채워 보내 주세요.</li>
+          <li>회신으로 <b>결제 방법과 최종 금액</b>을 안내드립니다.</li>
+          <li>결제가 확인되면 <b>영업일 1일 안</b>에 정식판 파일과 이용 안내를 보내 드립니다.</li>
+        </ol>
+        <div class="pw-cta">
+          <a class="pw-mail" id="pwMail" href="mailto:big140730@gmail.com?subject=%5B%EB%8F%84%EC%9E%A5%ED%99%8D%EB%B3%B4%EC%97%B0%EA%B5%AC%EC%86%8C%5D%20%EC%A0%95%EC%8B%9D%ED%8C%90%20%EC%8B%A0%EC%B2%AD%20%E2%80%94%202%ED%98%B8%20%EB%8F%84%EC%9E%A5%20%EC%83%9D%EC%84%B1%EA%B8%B0&body=%C2%B7%20%EC%83%81%ED%92%88%3A%202%ED%98%B8%20%EB%8F%84%EC%9E%A5%20%ED%99%8D%EB%B3%B4%201%EB%B6%84%20%EC%83%9D%EC%84%B1%EA%B8%B0%20%EC%A0%95%EC%8B%9D%ED%8C%90%20%2822%2C000%EC%9B%90%29%0A%C2%B7%20%EB%8F%84%EC%9E%A5%EB%AA%85%3A%0A%C2%B7%20%EC%A7%80%EC%97%AD%3A%0A%C2%B7%20%EB%B0%9B%EC%9C%BC%EC%8B%A4%20%EB%A9%94%EC%9D%BC%3A%0A%C2%B7%20%EA%B6%81%EA%B8%88%ED%95%9C%20%EC%A0%90%3A%0A%0A%EC%9C%84%20%EB%82%B4%EC%9A%A9%EC%9D%84%20big140730%40gmail.com%20%EC%9C%BC%EB%A1%9C%20%EB%B3%B4%EB%82%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94.">정식판 신청서 보내기 →</a>
+          <button type="button" class="pw-copy" id="pwCopy">신청 문구 복사</button>
+        </div>
+        <p class="pw-alt">메일 앱이 열리지 않으면 <b>신청 문구 복사</b>를 눌러 카카오톡·문자에 붙여 넣어 보내 주셔도 됩니다. 문의 메일 <b>big140730@gmail.com</b></p>
+        <p class="pw-kmong">크몽 상품(1·3·4호)은 지금 <b>심사 중</b>이라 구매 페이지가 아직 열리지 않습니다. 승인되면 이 화면에 <b>크몽에서 구매</b> 버튼이 열리고, 결제·자동 발송·리뷰가 그쪽에서 이뤄집니다.</p>
+      </div>
+
+      <p class="pw-small">
+        <span>· 받으신 파일은 <b>본인 도장 운영에 쓰는 것까지</b> 가능하며 재판매·재배포는 안 됩니다.</span>
+        <span>· 디지털 파일이라 받으신 뒤에는 청약철회가 제한됩니다. 파일이 열리지 않거나 내용이 다르면 다시 보내 드립니다.</span>
+        <span>· 신청서에 적어 주신 도장명·지역·연락처는 상품 안내와 파일 발송에만 사용합니다.</span>
+        <span>· 정식판을 사도 문의가 늘어난다고 보장하지 않습니다. 문안 쓰는 시간을 줄여 드리는 도구입니다.</span>
+      </p>
+      <button type="button" class="pw-close" id="pwClose">닫고 만든 문안 다시 보기</button>
+    </div>
+  </div>
+</section>
+
+<script>
+/* PAYWALL 정식판 안내 — 다른 스크립트와 독립적으로 동작합니다. */
+(function () {
+  "use strict";
+  var pw = document.getElementById("paywall");
+  if (!pw) { return; }
+
+  /* 크몽 승인 전에는 false. 승인되면 true 로 바꾸면 칩이 상품 링크로 바뀝니다. */
+  var KMONG_LIVE = false;
+  var GIG = { "907332": 1, "908490": 1, "908551": 1 };
+  var ORDER = "[도장홍보연구소] 정식판 신청\n\n· 상품: 2호 도장 홍보 1분 생성기 정식판 (22,000원)\n· 도장명:\n· 지역:\n· 받으실 메일:\n· 궁금한 점:\n\n보내실 곳: big140730@gmail.com";
+
+  function open() {
+    pw.hidden = false;
+    try { pw.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e) { pw.scrollIntoView(); }
+  }
+
+  Array.prototype.forEach.call(pw.querySelectorAll("[data-gig]"), function (el) {
+    var id = el.getAttribute("data-gig");
+    if (KMONG_LIVE && GIG[id]) {
+      var a = document.createElement("a");
+      a.className = "pw-gig";
+      a.href = "https://kmong.com/gig/" + id;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = "크몽에서 구매";
+      el.parentNode.replaceChild(a, el);
+    }
+  });
+
+  ["pwJump", "pwLink", "footPaywall"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (!el) { return; }
+    el.addEventListener("click", function (e) { e.preventDefault(); open(); });
+  });
+
+  var close = document.getElementById("pwClose");
+  if (close) {
+    close.addEventListener("click", function () {
+      pw.hidden = true;
+      var out = document.getElementById("outList");
+      var target = (out && out.children.length) ? out : document.getElementById("licensePanel");
+      if (target) { try { target.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e) { target.scrollIntoView(); } }
+    });
+  }
+
+  var copyBtn = document.getElementById("pwCopy");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", function () {
+      var done = function () {
+        copyBtn.textContent = "복사했어요";
+        copyBtn.classList.add("done");
+        setTimeout(function () { copyBtn.textContent = "신청 문구 복사"; copyBtn.classList.remove("done"); }, 2200);
+      };
+      var fallback = function () {
+        var ta = document.createElement("textarea");
+        ta.value = ORDER;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        if (ok) { done(); } else { window.prompt("아래 내용을 복사해 주세요", ORDER); }
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(ORDER).then(done, fallback);
+      } else { fallback(); }
+    });
+  }
+})();
+</script>
+<!-- PAYWALL:END -->
+
+
+
+
+
+
+
+
+
+
 <footer class="foot">
   <p><b>도장 홍보 1분 생성기</b> · 2026년판 · 구매자 본인 도장 사용 한정</p>
   <p>이 파일의 재판매·재배포·수정 후 판매는 금지됩니다. 문의는 위 메일로 주세요.</p>
-  <p style="margin-top:10px"><a href="mailto:big7515@naver.com?subject=%5B%EB%8F%84%EC%9E%A5%ED%99%8D%EB%B3%B4%201%EB%B6%84%20%EC%83%9D%EC%84%B1%EA%B8%B0%5D%20%EC%A0%95%EC%8B%9D%20%EC%9D%B4%EC%9A%A9%EA%B6%8C%20%EC%82%AC%EC%A0%84%20%EB%AC%B8%EC%9D%98&body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.%20%EB%8F%84%EC%9E%A5%ED%99%8D%EB%B3%B4%201%EB%B6%84%20%EC%83%9D%EC%84%B1%EA%B8%B0%20%EC%A0%95%EC%8B%9D%20%EC%9D%B4%EC%9A%A9%EA%B6%8C%EC%9D%84%20%EC%82%AC%EC%A0%84%20%EB%AC%B8%EC%9D%98%ED%95%A9%EB%8B%88%EB%8B%A4.%0D%0A%0D%0A%EB%8F%84%EC%9E%A5%EB%AA%85%3A%0D%0A%EC%A7%80%EC%97%AD%3A%0D%0A%ED%95%84%EC%9A%94%ED%95%9C%20%EA%B5%AC%EC%84%B1%3A%20PDF%EB%A7%8C%2019%2C000%EC%9B%90%20/%20PDF%2B%EC%83%9D%EC%84%B1%EA%B8%B0%2029%2C000%EC%9B%90%20/%20%2B%EB%AC%B8%EC%9E%90%20%EC%A7%84%EB%8B%A8%2039%2C000%EC%9B%90%0D%0A%0D%0A%EA%B0%90%EC%82%AC%ED%95%A9%EB%8B%88%EB%8B%A4.">이용권 사전 문의 (메일) →</a> · <a href="https://kmong.com/@%EB%8F%84%EC%9E%A5%ED%99%8D%EB%B3%B4%EC%97%B0%EA%B5%AC%EC%86%8C">크몽 전문가 프로필</a> <span style="opacity:.75">(상품은 심사 후 공개)</span></p>
-  <p style="margin-top:6px;opacity:.75">무료 체험판입니다. 3회를 모두 쓰면 정식 이용권이 필요합니다. 정식 이용권은 크몽 심사 중이며, 심사 전에는 메일로 사전 문의해 주세요.</p>
+  <p style="margin-top:10px"><a href="#paywall" id="footPaywall">정식판 구성·가격 보기 →</a> · <a href="https://kmong.com/@%EB%8F%84%EC%9E%A5%ED%99%8D%EB%B3%B4%EC%97%B0%EA%B5%AC%EC%86%8C">크몽 전문가 프로필</a> <span style="opacity:.75">(상품은 심사 중)</span></p>
+  <p style="margin-top:6px;opacity:.75">무료 체험판입니다. 3회를 모두 쓰면 정식판이 필요합니다. 문의는 <a href="mailto:big140730@gmail.com">big140730@gmail.com</a> 으로 주세요.</p>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -776,17 +1032,18 @@ input.hl{border-color:var(--red);box-shadow:0 0 0 3px rgba(178,58,43,.13)}
     var locked = isLocked();
     $("#lockBanner").hidden = !locked;
     $("#licensePanel").classList.toggle("locked", locked);
+    if (locked && $("#paywall")) { $("#paywall").hidden = false; }
+    if ($("#pwLink")) { $("#pwLink").hidden = locked; }
     $("#generate").classList.toggle("is-locked", locked);
-    $("#genLabel").textContent = locked ? "정식 이용권 사전 문의" : "1분 만에 3가지 버전 만들기";
-    $("#licHint").textContent = locked
-      ? "사전 문의 메일에 도장명·지역을 적어 주시면 바로 안내드립니다."
-      : "무료로 3회까지 만들 수 있습니다.";
+    $("#genLabel").textContent = locked ? "정식판 신청서 보내기" : "1분 만에 3가지 버전 만들기";
+    $("#licHint").textContent = locked ? "" : "무료로 3회까지 만들 수 있습니다.";
+    $("#licHint").hidden = locked;
     $("#ctaNote").textContent = locked
-      ? "무료 체험 종료 · 위 '메일로 사전 문의하기'를 눌러 주세요"
+      ? "무료 체험 종료 · 아래 '정식판 안내'를 보세요"
       : "밴드 · 문자 · 당근/플레이스 문안이 한 번에 나옵니다";
     if (locked) {
       $("#emptyState").querySelector("strong").textContent = "무료 체험을 모두 사용했습니다";
-      $("#emptyState").querySelector("p").textContent = "정식 이용권은 심사 중입니다. 위 메일로 사전 문의하시면 계속 만드실 수 있습니다.";
+      $("#emptyState").querySelector("p").textContent = "무료 체험이 끝났습니다. 아래 '정식판 안내'에서 정식판을 신청하실 수 있습니다.";
     } else {
       $("#emptyState").querySelector("strong").textContent = "아직 만든 문안이 없습니다";
       $("#emptyState").querySelector("p").innerHTML = "소식 종류를 고르고 <b>1분 만에 3가지 버전 만들기</b>를 누르면 여기에 한 번에 나옵니다.";
@@ -1118,8 +1375,8 @@ input.hl{border-color:var(--red);box-shadow:0 0 0 3px rgba(178,58,43,.13)}
       $("#lockBanner").hidden = false;
       $("#licensePanel").classList.add("locked");
       renderLock();
-      $("#lockBanner").scrollIntoView({ block: "center", behavior: "smooth" });
-      toast("무료 체험을 모두 사용했습니다. 아래 메일로 사전 문의해 주세요.");
+      ($("#paywall") && !$("#paywall").hidden ? $("#paywall") : $("#lockBanner")).scrollIntoView({ block: "start", behavior: "smooth" });
+      toast("무료 체험을 모두 사용했습니다. 아래 정식판 안내를 봐 주세요.");
       return;
     }
     var built = buildOutputs();
