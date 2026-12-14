@@ -316,6 +316,8 @@ input.hl{border-color:var(--red);box-shadow:0 0 0 3px rgba(178,58,43,.13)}
 .foot{max-width:760px;margin:26px auto 0;padding:16px 18px 30px;border-top:1px solid var(--line2)}
 .foot p{margin:0 0 4px;font-size:11px;line-height:1.6;color:var(--ink3)}
 .foot b{color:var(--ink2)}
+.foot a{color:var(--gold);font-weight:600;text-decoration:none;white-space:nowrap;border-bottom:1px solid rgba(169,130,42,.45)}
+.foot a:hover{border-bottom-color:var(--gold)}
 .lock p.price-note{margin-top:6px;font-weight:800;color:var(--ink)}
 .mailcta{display:inline-block;margin-top:10px;background:var(--red2);color:#fff;text-decoration:none;
   border-radius:10px;padding:10px 16px;font-size:13px;font-weight:800;letter-spacing:-.2px;
@@ -767,11 +769,19 @@ input.hl{border-color:var(--red);box-shadow:0 0 0 3px rgba(178,58,43,.13)}
     }
   });
 
-  ["pwJump", "pwLink", "footPaywall"].forEach(function (id) {
-    var el = document.getElementById(id);
-    if (!el) { return; }
-    el.addEventListener("click", function (e) { e.preventDefault(); open(); });
-  });
+  function bindOpeners() {
+    ["pwJump", "pwLink", "footPaywall"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el || el.getAttribute("data-pw-bound")) { return; }
+      el.setAttribute("data-pw-bound", "1");
+      el.addEventListener("click", function (e) { e.preventDefault(); open(); });
+    });
+  }
+  bindOpeners();
+  /* 푸터 링크는 이 스크립트 뒤에 파싱되므로 문서 로드 후 한 번 더 연결한다 */
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bindOpeners);
+  }
 
   var close = document.getElementById("pwClose");
   if (close) {
