@@ -483,6 +483,50 @@ input.hl{border-color:var(--red);box-shadow:0 0 0 3px rgba(178,58,43,.13)}
 .res-foot{margin-top:10px;font-size:11px;line-height:1.55;color:var(--ink3);word-break:keep-all}
 .res-foot a{color:var(--gold);font-weight:700;text-decoration:underline}
 @media (prefers-color-scheme: dark){.res-list a:hover{border-color:var(--gold)}}
+/* ===== reels (실제 제작 릴스 샘플 미리보기 · 5호 영상 대행) ===== */
+.reels{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 16px 4px}
+.reels-card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:16px 16px 14px;min-width:0;display:flex;flex-direction:column}
+.reels-main{display:contents}
+.reels-head{order:1}
+.reels-grid{order:2}
+.reels-swipe{order:3}
+.reels-cta{order:4}
+.reels-note{order:5}
+.reels-badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:-.1px;color:var(--red);border:1px solid var(--red);border-radius:999px;padding:3px 9px}
+.reels h2{margin-top:8px;font-family:var(--font-title);font-weight:400;font-size:18px;line-height:1.25;letter-spacing:-.3px;word-break:keep-all}
+.reels-lead{margin-top:5px;font-size:12px;line-height:1.5;color:var(--ink3);word-break:keep-all}
+.reels-lead b{color:var(--ink2)}
+.reels-grid{list-style:none;margin:12px 0 0;padding:0 0 4px;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.reel{flex:0 0 66%;max-width:240px;min-width:0;scroll-snap-align:start}
+.reels-grid--one .reel{flex-basis:74%;max-width:268px}
+.reel-frame{position:relative;aspect-ratio:9/16;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0c0e13}
+.reel-frame video{display:block;width:100%;height:100%;object-fit:cover;background:#0c0e13}
+.reel-meta{margin-top:7px}
+.reel-meta b{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.25px;line-height:1.35;word-break:keep-all}
+.reel-meta span{display:block;margin-top:2px;font-size:11px;line-height:1.45;color:var(--ink3);word-break:keep-all}
+.reels-swipe{margin:6px 0 0;font-size:11px;color:var(--ink3);letter-spacing:-.1px}
+.reels-cta{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;margin-top:14px;padding:12px 13px;border:1px solid rgba(178,58,43,.35);border-radius:14px;background:linear-gradient(180deg,rgba(178,58,43,.09),rgba(178,58,43,.02))}
+.reels-cta-tx{min-width:0;flex:1 1 220px}
+.reels-cta-tx b{display:block;font-size:13px;font-weight:800;letter-spacing:-.25px;line-height:1.4;color:var(--ink);word-break:keep-all}
+.reels-cta-tx span{display:block;margin-top:3px;font-size:11.5px;line-height:1.45;color:var(--ink3);word-break:keep-all}
+.reels-order{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-align:center;text-decoration:none;background:linear-gradient(180deg,#c1452f,#a83424);color:#fff;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:800;letter-spacing:-.2px;box-shadow:0 10px 22px -14px rgba(168,52,36,.85);white-space:nowrap}
+.reels-order:hover{filter:brightness(1.06);color:#fff}
+.reels-order:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.reels-note{margin-top:9px;font-size:11px;line-height:1.55;color:var(--ink3);word-break:keep-all}
+@media (min-width:620px){
+  .reels-grid{flex-wrap:wrap;overflow:visible;gap:14px;padding-bottom:0}
+  .reel,.reels-grid--one .reel{flex:0 0 208px;max-width:none}
+  .reels-swipe{display:none}
+}
+@media (min-width:900px){
+  .reels-card{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:28px;align-items:center}
+  .reels-main{display:block;grid-column:1;grid-row:1;min-width:0}
+  .reels-cta{margin-top:16px}
+  .reels-note{max-width:62ch}
+  .reels-grid{grid-column:2;grid-row:1;margin-top:0;flex-wrap:nowrap;width:max-content;max-width:100%}
+  .reel,.reels-grid--one .reel{flex:0 0 232px}
+  .reels-lead{max-width:52ch}
+}
 </style>
 </head>
 <body>
@@ -833,6 +877,42 @@ input.hl{border-color:var(--red);box-shadow:0 0 0 3px rgba(178,58,43,.13)}
 
 
 
+
+<!-- REELS:START 실제 제작 릴스 샘플 미리보기 -->
+<section class="reels" id="reels" aria-labelledby="reelsTitle">
+  <div class="reels-card">
+    <div class="reels-main">
+      <div class="reels-head">
+        <span class="reels-badge">5호 · 영상 대행</span>
+        <h2 id="reelsTitle">실제 제작 릴스 샘플 미리보기</h2>
+        <p class="reels-lead">사진만 보내주시면 <b>2일 만에</b> 완성해 드리는 9:16 세로형 홍보 릴스입니다. 아래 영상을 눌러 소리와 함께 바로 재생해 보세요.</p>
+      </div>
+      <div class="reels-cta">
+        <div class="reels-cta-tx">
+          <b>촬영 없이, 사진만으로 이런 릴스를 만들어 드립니다</b>
+          <span>9:16 세로형 15~20초 · 자막·성우·음악 포함 · 크몽 5호 #923003 · 29,000원부터</span>
+        </div>
+        <a class="reels-order" href="https://kmong.com/gig/923003" target="_blank" rel="noopener">크몽에서 주문하기 →</a>
+      </div>
+      <p class="reels-note">샘플은 AI 생성 이미지·음성으로 만든 예시이며 특정 도장의 실제 홍보물이 아닙니다. 주문·결제·납품은 크몽에서 진행됩니다.</p>
+    </div>
+    <ul class="reels-grid reels-grid--one">
+      <li class="reel">
+        <div class="reel-frame">
+          <video controls playsinline preload="metadata" poster="reels/reel-tkd.jpg" width="1080" height="1920" aria-label="태권도장 신규 관원 모집 릴스 샘플 (17초)">
+            <source src="reels/reel-tkd.mp4" type="video/mp4">
+            이 브라우저에서는 영상을 재생할 수 없습니다. <a href="reels/reel-tkd.mp4">샘플 영상 파일 바로 열기</a>
+          </video>
+        </div>
+        <div class="reel-meta">
+          <b>① 태권도장 · 신규 관원 모집</b>
+          <span>겨울방학 특강 편 · 17초 · 자막·성우·배경음악 포함</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+<!-- REELS:END -->
 
 <!-- RES:START 무료 자료실 내부 링크 -->
 <section class="res" id="res" aria-labelledby="resTitle">
